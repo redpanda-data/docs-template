@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   owner-merge:
-    uses: redpanda-data/docs-team-standards/.github/workflows/docs-owner-merge-reusable.yml@df6d0fe4622d10b7bc7b56c51b51227e27e8ac76
+    uses: redpanda-data/docs-team-standards/.github/workflows/docs-owner-merge-reusable.yml@27842d9777a7b27188d24e7c89c4097ea8a86386
     with:
       aws_region: ${{ vars.RP_AWS_CRED_REGION }}
       aws_role_name_prefix: ${{ vars.RP_AWS_CRED_BASE_ROLE_NAME }}
