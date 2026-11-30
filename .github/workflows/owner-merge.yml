@@ -1,0 +1,34 @@
+name: owner-merge
+
+# Owner Merge (DEVPROD-5038). Approves a docs PR as @rpdocsbot when it needs no
+# second review. The decision lives in the reusable workflow in
+# redpanda-data/docs-team-standards; see the header of that file.
+#
+# Do not add workflow_dispatch or other triggers. The token's AWS role trusts
+# the owner-merge environment, which limits the ref, not the event.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, edited, labeled, unlabeled]
+    branches: [main]
+  workflow_run:
+    workflows: [docs-review]
+    types: [completed]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: owner-merge-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  owner-merge:
+    # docs-team-standards main after redpanda-data/docs-team-standards#3047.
+    uses: redpanda-data/docs-team-standards/.github/workflows/docs-owner-merge-reusable.yml@27842d9777a7b27188d24e7c89c4097ea8a86386
+    with:
+      aws_region: ${{ vars.RP_AWS_CRED_REGION }}
+      aws_role_name_prefix: ${{ vars.RP_AWS_CRED_BASE_ROLE_NAME }}
+    secrets:
+      aws_cred_account_id: ${{ secrets.RP_AWS_CRED_ACCOUNT_ID }}
