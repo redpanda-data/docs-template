@@ -7,6 +7,10 @@ on:
     branches: [main, 'v/*']
 jobs:
   dispatch:
+    # This repo is a template: its own content is not in the production
+    # playbook, and it has no grant for the build hook secret. Repos made from
+    # the template run this job.
+    if: github.repository != 'redpanda-data/docs-template'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
